@@ -1,0 +1,43 @@
+UltimateArenas - Créditos y licencias
+=====================================
+
+Autor
+  warrinton  (Discord: @warrinton)
+
+Origen del código
+  - sArena, de Stako (https://github.com/stako/sArena), licencia MIT.
+  - sArena MoP Classic, fork de sArena mantenido por la comunidad PvP
+    (https://www.curseforge.com/wow/addons/sarena-mop-classic), licencia MIT.
+  - Números de tiempo de los enfriamientos: lógica basada en OmniCC 5.4.3,
+    de Jason Greer y João Cardoso, licencia MIT. No hace falta tener OmniCC.
+  UltimateArenas adapta ese código a WoW 5.4.8 y añade funciones propias
+  (aviso de CC del sanador, escaneo de rivales, alertas, perfiles, interfaz...).
+  El texto completo de la licencia MIT está en LICENSE.txt.
+
+Librerías incluidas (carpeta Libs)
+  - LibStub: dominio público (Kaelten, Cladhaire, ckknight, Mikk, Ammo, Nevcairiel, joshborke).
+  - CallbackHandler-1.0: licencia BSD (equipo de Ace3).
+  - LibSharedMedia-3.0: licencia LGPL v2.1 (Elkano y colaboradores).
+  - LibDeflate: licencia zlib (Haoqian He).
+  - LibSerialize: licencia MIT (Ross Nichols), ver Libs\LibSerialize\LICENSE.
+
+Fuentes incluidas (carpeta Media)
+  - UA_Narrow.ttf: DejaVu Sans Condensed Bold (proyecto DejaVu), licencia libre
+    Bitstream Vera / DejaVu, ver Media\UA_Narrow-LICENSE.txt.
+  - PTSansNarrow-Bold.ttf: PT Sans Narrow (c) 2009 ParaType Ltd., licencia
+    ParaType Free Font License (http://www.paratype.com/public/pt_openlicense_eng.asp).
+  - Prototype.ttf: "free for personal use, freely distributed with Prototype.txt"
+    (versión con cirílico de Daymarius).
+  - "Arial Narrow (UA)" ya no va incluida: ese nombre usa ahora la fuente que trae
+    el propio juego (Fonts\ARIALN.TTF).
+
+Texturas (carpeta Media)
+  Algunas texturas (barra de lanzamiento, marcos, iconos de objetivo y foco...) son
+  imágenes del propio World of Warcraft, propiedad de Blizzard Entertainment.
+
+Compatibilidad opcional
+  Masque y OmniCC (no son necesarios).
+
+World of Warcraft
+  World of Warcraft y Blizzard Entertainment son marcas registradas de Blizzard
+  Entertainment, Inc. Este addon no está creado, respaldado ni patrocinado por Blizzard.

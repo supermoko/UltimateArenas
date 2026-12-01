@@ -1,0 +1,43 @@
+## Interface: 50400
+## Title: |cff66ccffUltimate|rArenas
+## Notes: Marcos de arena mejorados para Mists of Pandaria 5.4.8: abalorios, raciales, disipaciones, rendimientos decrecientes, auras importantes y barra de lanzamiento.
+## Author: warrinton
+## Version: 1.0.0.13
+## X-Credits: Based on sArena by Stako and sArena MoP Classic (MIT). Cooldown text based on OmniCC (MIT). See CREDITS.txt.
+## X-Category: PvP
+## X-Discord: @warrinton
+## SavedVariables: UltimateArenasDB
+## OptionalDeps: Masque, OmniCC
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
+Libs\LibDeflate\LibDeflate.lua
+Libs\LibSerialize\LibSerialize.lua
+
+Locale.lua
+Compat.lua
+Core.lua
+Settings.lua
+Modules\Racials.lua
+Modules\Dispels.lua
+Modules\DiminishingReturns.lua
+Modules\Auras.lua
+Modules\Trinkets.lua
+Modules\Castbar.lua
+Modules\Alerts.lua
+Modules\TargetInfo.lua
+Profiles.lua
+
+Layouts\BlizzArena.lua
+Layouts\BlizzRetail.lua
+Layouts\BlizzCompact.lua
+Layouts\BlizzTourney.lua
+Layouts\BlizzTarget.lua
+Layouts\Gladiuish.lua
+Layouts\Pixelated.lua
+Layouts\Clasico.lua
+
+Frames.lua
+Options.lua
+Init.lua
