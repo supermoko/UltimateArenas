@@ -282,6 +282,158 @@ end
 function Alerts:IsMoving() return alert and alert.moving end
 
 ------------------------------------------------------------------------
+-- Rival en control de masas: su nombre se cambia por "EN CC" en rojo,
+-- en negrita, 2 puntos más grande y parpadeando, con el tiempo que le queda.
+------------------------------------------------------------------------
+defaults.enemyCC = {
+    enabled = true,
+    showTime = true,
+}
+
+local TEST_CC_DURATION = 4
+
+local function EnemyCCDriver_OnUpdate(driver, elapsed)
+    local f = driver.owner
+    local now = GetTime()
+    -- parpadeo
+    f.CCText:SetAlpha(0.3 + 0.7 * math.abs(math.sin(now * 5)))
+    driver.acc = (driver.acc or 0) + elapsed
+    if driver.acc < 0.05 then return end
+    driver.acc = 0
+    if f.ccTest then
+        -- en la prueba, el control se repite sin parar
+        if not f.ccExpires or f.ccExpires <= now then f.ccExpires = now + TEST_CC_DURATION end
+    elseif f.ccExpires and f.ccExpires > 0 and f.ccExpires <= now then
+        f:UpdateEnemyCC()
+        return
+    end
+    f:SetEnemyCCText(now)
+end
+
+local function SetupEnemyCC(f)
+    if f.CCText then return end
+    local parent = f.Name:GetParent() or f
+    f.CCText = parent:CreateFontString(nil, "OVERLAY")
+    f.CCText:SetWordWrap(false)
+    f.CCText:Hide()
+    f.CCDriver = CreateFrame("Frame", nil, f)
+    f.CCDriver.owner = f
+    f.CCDriver:Hide()
+    f.CCDriver:SetScript("OnUpdate", EnemyCCDriver_OnUpdate)
+end
+
+-- Copia la fuente y la posición del nombre (cambian según el diseño elegido).
+local function StyleEnemyCC(f)
+    local fs, name = f.CCText, f.Name
+    local file, size = name:GetFont()
+    fs:SetFont(file or STANDARD_TEXT_FONT, (size or 12) + 2, "THICKOUTLINE")
+    fs:SetShadowOffset(1, -1)
+    fs:SetShadowColor(0, 0, 0, 1)
+    fs:SetTextColor(1, 0.1, 0.1)
+    fs:ClearAllPoints()
+    local n = name:GetNumPoints() or 0
+    if n > 0 then
+        for i = 1, n do
+            local point, rel, relPoint, x, y = name:GetPoint(i)
+            fs:SetPoint(point, rel or name:GetParent(), relPoint, x, y)
+        end
+    else
+        fs:SetPoint("CENTER", name, "CENTER")
+    end
+    fs:SetJustifyH(name:GetJustifyH() or "CENTER")
+    fs:SetJustifyV(name:GetJustifyV() or "MIDDLE")
+end
+
+function UAFrameMixin:SetEnemyCCText(now)
+    local text = L["ENEMY_CC_TEXT"]
+    local cfg = P().enemyCC
+    if cfg.showTime and self.ccExpires and self.ccExpires > 0 then
+        text = text .. " " .. string.format("%.1f", math.max(0, self.ccExpires - (now or GetTime())))
+    end
+    self.CCText:SetText(text)
+end
+
+function UAFrameMixin:ShowEnemyCC(expires, test)
+    SetupEnemyCC(self)
+    self.ccExpires = expires
+    self.ccTest = test or nil
+    StyleEnemyCC(self)
+    if not self.CCText:IsShown() then
+        self.Name:SetAlpha(0)
+        self.CCText:Show()
+        self.CCDriver:Show()
+    end
+    self:SetEnemyCCText()
+end
+
+function UAFrameMixin:HideEnemyCC()
+    self.ccExpires, self.ccTest = nil, nil
+    if not self.CCText or not self.CCText:IsShown() then return end
+    self.CCText:Hide()
+    self.CCDriver:Hide()
+    self.Name:SetAlpha(1)
+end
+
+-- Busca controles de masas sobre el rival (mismas categorías que el aviso del sanador).
+function UAFrameMixin:UpdateEnemyCC()
+    local p = P()
+    if not p or not p.enemyCC.enabled or not ns:IsEnabled() then self:HideEnemyCC(); return end
+    if self.testMode then
+        if not self.ccTest then self:HideEnemyCC() end
+        return
+    end
+    local unit = self.unit
+    if not unit or not UnitExists(unit) or UnitIsDeadOrGhost(unit) then self:HideEnemyCC(); return end
+
+    local found, permanent, best = false, false, 0
+    for i = 1, 40 do
+        local name, _, _, _, _, _, expirationTime, _, _, _, spellId = UnitDebuff(unit, i)
+        if not name then break end
+        local cat = spellId and UAMixin.drList[spellId]
+        if cat and CC_CATEGORIES[cat] then
+            found = true
+            if expirationTime and expirationTime > 0 then
+                if expirationTime > best then best = expirationTime end
+            else
+                permanent = true
+            end
+        end
+    end
+
+    if found then
+        self:ShowEnemyCC(permanent and 0 or best, false)
+    else
+        self:HideEnemyCC()
+    end
+end
+
+-- Prueba: uno de los marcos de ejemplo sale en CC.
+function Alerts:TestEnemyCC(ua, numUnits)
+    local p = P()
+    for i = 1, UAMixin.maxArenaOpponents do
+        local f = ua["arena" .. i]
+        if f then f:HideEnemyCC() end
+    end
+    if not p or not p.enemyCC.enabled then return end
+    local f = ua["arena" .. math.min(2, numUnits or 1)]
+    if f then f:ShowEnemyCC(GetTime() + TEST_CC_DURATION, true) end
+end
+
+function Alerts:RefreshEnemyCC()
+    local ua = UltimateArenas
+    if not ua then return end
+    if ua:IsTestShown() then
+        local n = math.min(UAMixin.testUnits or UAMixin.maxArenaOpponents, UAMixin.maxArenaOpponents)
+        Alerts:TestEnemyCC(ua, n)
+        return
+    end
+    for i = 1, UAMixin.maxArenaOpponents do
+        local f = ua["arena" .. i]
+        if f then f:UpdateEnemyCC() end
+    end
+end
+
+------------------------------------------------------------------------
 -- Escaneo de rivales antes de empezar
 ------------------------------------------------------------------------
 local lastScanKey

@@ -770,6 +770,7 @@ function UAMixin:ClearTestMode()
         frame.tempSpecIcon = nil
         frame.isHealer = nil
         frame.testMode = nil
+        frame:HideEnemyCC()
         frame.CastBar:ClearTest()
     end
 end
@@ -1451,6 +1452,7 @@ function UAFrameMixin:OnEvent(event, eventUnit, arg1, arg2, arg3, arg4)
             if spellID then self:OnSpellUsed(spellID) end
         elseif (event == "UNIT_AURA") then
             self:FindAura()
+            self:UpdateEnemyCC()
         elseif (event == "UNIT_HEALTH" or event == "UNIT_HEALTH_FREQUENT") then
             local currentHealth = UnitHealth(unit)
             if currentHealth ~= 0 then
@@ -1501,6 +1503,7 @@ function UAFrameMixin:OnEvent(event, eventUnit, arg1, arg2, arg3, arg4)
         self:Initialize()
     elseif (event == "PLAYER_ENTERING_WORLD") or (event == "ARENA_PREP_OPPONENT_SPECIALIZATIONS") then
         self.Name:SetText("")
+        self:HideEnemyCC()
         self.CastBar:Hide()
         self.specTexture = nil
         self.class = nil
@@ -1773,6 +1776,7 @@ function UAFrameMixin:UpdatePlayer(unitEvent)
 
     self:GetClass()
     self:FindAura()
+    self:UpdateEnemyCC()
 
     if (unitEvent and unitEvent ~= "seen") or (UnitGUID(self.unit) == nil) then
         self:SetMysteryPlayer()
@@ -2743,6 +2747,7 @@ function UAMixin:Test(reshuffle)
 
     TestTitle:Show()
     if ns.Alerts then ns.Alerts:SetMoving(true) end
+    if ns.Alerts then ns.Alerts:TestEnemyCC(self, numUnits) end
     if ns.TargetInfo then ns.TargetInfo:Test() end
 
     self:UpdateTextures()

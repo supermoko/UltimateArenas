@@ -7,7 +7,7 @@ local ADDON_NAME, ns = ...
 local L = ns.L
 local Compat = ns.Compat
 
-ns.version = (GetAddOnMetadata and GetAddOnMetadata(ADDON_NAME, "Version")) or "1.0.0.13"
+ns.version = (GetAddOnMetadata and GetAddOnMetadata(ADDON_NAME, "Version")) or "1.0.0.14"
 
 -- Número = ID de hechizo; texto = ruta de textura.
 function ns.ResolveIcon(v)

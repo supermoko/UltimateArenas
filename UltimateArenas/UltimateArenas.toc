@@ -2,7 +2,7 @@
 ## Title: |cff66ccffUltimate|rArenas
 ## Notes: Marcos de arena mejorados para Mists of Pandaria 5.4.8: abalorios, raciales, disipaciones, rendimientos decrecientes, auras importantes y barra de lanzamiento.
 ## Author: warrinton
-## Version: 1.0.0.13
+## Version: 1.0.0.14
 ## X-Credits: Based on sArena by Stako and sArena MoP Classic (MIT). Cooldown text based on OmniCC (MIT). See CREDITS.txt.
 ## X-Category: PvP
 ## X-Discord: @warrinton

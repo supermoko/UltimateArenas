@@ -1381,6 +1381,14 @@ builders[10] = function(F)
     Dependent(F:Button(1, L["OPT_CC_TEST"], function() ns.Alerts:Test() end, L["OPT_CC_TEST_TIP"]), on)
     F:Info(L["INFO_CC_T"], L["INFO_CC"])
 
+    local function EC() return P().enemyCC end
+    F:Header(L["H_ENEMY_CC"])
+    F:Toggle(1, L["OPT_ENEMY_CC_ON"], function() return EC().enabled end,
+        function(v) EC().enabled = v; ns.Alerts:RefreshEnemyCC() end, L["OPT_ENEMY_CC_ON_TIP"])
+    Dependent(F:Toggle(2, L["OPT_ENEMY_CC_TIME"], function() return EC().showTime end,
+        function(v) EC().showTime = v; ns.Alerts:RefreshEnemyCC() end, L["OPT_ENEMY_CC_TIME_TIP"]),
+        function() return EC().enabled end)
+
     F:Header(L["H_SCAN"])
     F:Toggle(0, L["OPT_SCAN_ON"], function() return E().enabled end, function(v) E().enabled = v end, L["OPT_SCAN_ON_TIP"])
     local son = function() return E().enabled end
