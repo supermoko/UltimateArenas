@@ -8,9 +8,12 @@ Marcos de arena mejorados para **World of Warcraft 5.4.8** (Mists of Pandaria, `
 
 *Modo de prueba con 3 rivales (diseño Barras), la ventana de configuración en la pestaña General y el aviso "CUIDADO CC HEAL".*
 
+## Descargas
+- **UltimateArenas 1.0.0.14:** [descargar zip](https://github.com/supermoko/UltimateArenas/archive/refs/heads/main.zip) · [cómo instalarlo](#instalación)
+
 ## Instalación
-1. Descarga el zip de la versión que quieras.
-2. Copia la carpeta `UltimateArenas` en `World of Warcraft/Interface/AddOns/`.
+1. Descarga el addon: **[UltimateArenas (zip)](https://github.com/supermoko/UltimateArenas/archive/refs/heads/main.zip)**.
+2. Descomprime el zip. Dentro de la carpeta `UltimateArenas-main` está la carpeta `UltimateArenas`: cópiala en `World of Warcraft/Interface/AddOns/`.
 3. Entra al juego y escribe `/uarena` para abrir la configuración.
 
 ## Funciones
